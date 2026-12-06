@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shikshita Bhandari</title>
+<meta name="description" content="Shikshita Bhandari studies landslides, floods, and rainfall extremes: where hazards start, where they travel, and who they reach.">
+<style>
+:root{
+  --paper:#ffffff;
+  --white:#f4f4f4;
+  --ink:#222222;
+  --ink-soft:#666666;
+  --river:#333333;
+  --river-deep:#9a9a9a;
+  --contour:#777777;
+  --rule:#e0e0e0;
+  --sans:Arial, "Helvetica Neue", Helvetica, sans-serif;
+  --water:Arial, "Helvetica Neue", Helvetica, sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:19.5px;line-height:1.62}
+a{color:var(--river);text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px;color:#000}
+a:focus-visible{outline:2px solid var(--river);outline-offset:3px;border-radius:2px}
+img{max-width:100%;display:block}
+.col{max-width:1260px;margin:0 auto;padding:0 32px}
+.measure{max-width:760px}
+
+/* top line */
+.top{display:flex;justify-content:space-between;align-items:baseline;padding-top:28px;font-size:17px}
+.top .name{font-weight:700;color:var(--ink);text-decoration:none}
+.top nav{display:flex;gap:26px;flex-wrap:wrap}
+.top nav a{color:var(--ink);text-decoration:none}
+.top nav a:hover{color:var(--river);text-decoration:underline}
+
+/* hero */
+.hero{padding-top:72px}
+.hero h1{font-size:clamp(48px,8vw,104px);line-height:.93;margin:0 0 30px;font-weight:700;letter-spacing:-.02em}
+.hero p{font-size:24px;line-height:1.48;margin:0 0 16px}
+.hero .quiet{font-size:20px;color:var(--ink-soft)}
+.hero .links{display:flex;flex-wrap:wrap;gap:10px 24px;margin-top:24px;font-size:18px}
+.hero .links a.cv{font-weight:700}
+
+
+/* research band */
+.band{background:var(--white);margin-top:96px;padding:88px 0 96px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+h2{font-size:clamp(32px,4.2vw,48px);line-height:1.05;margin:0 0 16px;font-weight:700;letter-spacing:-.01em}
+h3{font-size:clamp(25px,2.8vw,33px);line-height:1.13;margin:0 0 10px;font-weight:700}
+.lead{font-size:20px;color:var(--ink-soft)}
+.where{font-family:var(--water);font-style:italic;color:var(--ink-soft);font-size:23px;margin:0 0 6px}
+.study{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:60px;align-items:start;padding:76px 0 0}
+.study.reverse .text{order:2}
+.study p{margin:0 0 16px}
+.study .status{font-size:17px;color:var(--ink-soft);margin:0 0 20px}
+.study ul{margin:4px 0 20px;padding-left:22px}
+.study li{margin-bottom:10px}
+.study li::marker{color:var(--contour)}
+figure{margin:0 0 22px}
+figure img{background:#fff;border:1px solid var(--rule)}
+figcaption{font-family:var(--water);font-style:italic;font-size:18px;line-height:1.4;color:var(--ink-soft);margin-top:8px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.paperlinks{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:18px}
+details{margin-top:14px;font-size:16px}
+summary{cursor:pointer;color:var(--river)}
+pre{white-space:pre-wrap;background:#ffffff;border:1px solid var(--rule);padding:12px 14px;font-size:13.5px;line-height:1.5;overflow-x:auto}
+
+/* sections after the band */
+section.col{margin-top:104px}
+.list{list-style:none;margin:28px 0 0;padding:0;border-top:2px solid var(--ink)}
+.list li{display:grid;grid-template-columns:120px minmax(0,1fr);gap:28px;padding:22px 0;border-bottom:1px solid var(--rule)}
+.list .yr{font-size:17px;color:var(--contour);font-weight:600;font-variant-numeric:tabular-nums;padding-top:3px}
+.list h4{margin:0 0 6px;font-size:22px;font-weight:700}
+.list p{margin:0;font-size:19px}
+.list .more{font-size:17.5px;margin-top:8px;display:inline-block;margin-right:18px}
+.pubs li p{font-size:18.5px}
+.me{font-weight:700}
+
+/* nepal */
+.nepal{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:60px;margin-top:10px}
+.nepal p{margin:0 0 16px}
+.roles{margin:0;padding:0;list-style:none}
+.roles li{padding:16px 0;border-bottom:1px solid var(--rule)}
+.roles li:first-child{border-top:2px solid var(--ink)}
+.roles b{display:block;font-size:19px}
+.roles span{font-size:17.5px;color:var(--ink-soft)}
+
+/* background */
+.bg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px;margin-top:28px;border-top:2px solid var(--ink);padding-top:24px}
+.bg h4{margin:0 0 12px;font-size:19px;font-weight:700;color:var(--contour)}
+.bg p{margin:0 0 12px;font-size:18px;line-height:1.5}
+
+footer.col{margin-top:120px;padding-top:44px;padding-bottom:72px;background:linear-gradient(var(--ink),var(--ink)) no-repeat 32px 0/calc(100% - 64px) 2px}
+footer .big{font-size:clamp(28px,3.4vw,40px);font-weight:700;line-height:1.15;margin:0 0 18px}
+footer .links{display:flex;flex-wrap:wrap;gap:10px 26px;font-size:18px}
+footer small{display:block;margin-top:36px;color:var(--ink-soft);font-size:15px}
+
+@media (max-width:900px){
+  .study,.nepal{grid-template-columns:1fr;gap:30px}
+  .study.reverse .text{order:0}
+  .bg{grid-template-columns:1fr;gap:28px}
+}
+@media (max-width:640px){
+  body{font-size:17px}
+  .col{padding:0 16px}
+  footer.col{background-position:16px 0;background-size:calc(100% - 32px) 2px}
+  .top{flex-direction:column;gap:8px}
+  .top nav{gap:14px;font-size:16px}
+  .hero{padding-top:44px}
+  .hero p{font-size:19.5px}
+  .hero .quiet{font-size:17px}
+  .pair{grid-template-columns:1fr}
+  .list li{grid-template-columns:1fr;gap:4px}
+  .band{padding:64px 0 72px;margin-top:72px}
+  section.col{margin-top:80px}
+  .study{padding-top:56px}
+}
+</style>
+</head>
+<body>
+
+<div class="col top">
+  <a class="name" href="#top">Shikshita Bhandari</a>
+  <nav aria-label="Sections">
+    <a href="#research">Research</a>
+    <a href="#projects">Projects</a>
+    <a href="#papers">Papers</a>
+    <a href="#nepal">Nepal</a>
+    <a href="Shikshita_Bhandari_CV.pdf">CV</a>
+  </nav>
+</div>
+
+<header class="col hero" id="top">
+  <h1>Shikshita<br>Bhandari</h1>
+  <div class="measure">
+    <p>Civil engineer and earth system scientist specializing in hydrology, natural hazards, and Earth observation. Experienced in hydrologic and hydrodynamic modeling, climate and weather data, machine learning, probabilistic forecasting, and geospatial analysis, with projects spanning urban floods, landslide hazards, streamflow forecasting, and satellite precipitation evaluation.</p>
+    <p class="quiet">Particularly interested in improving flood and hazard prediction by combining physical models, remote sensing, and machine learning, especially in regions where observations are limited. Grew up in Nepal, where floods and landslides are part of everyday life, and holds master's degrees in Earth System Science and Environmental Engineering from Stanford University.</p>
+    <div class="links">
+      <a class="cv" href="Shikshita_Bhandari_CV.pdf">Download CV</a>
+      <a href="mailto:bhandarishikshita@gmail.com">bhandarishikshita@gmail.com</a>
+            <a href="https://www.linkedin.com/in/shikshitab">LinkedIn</a>
+      <a href="https://scholar.google.com/citations?user=TN4FPIoAAAAJ&amp;hl=en">Google Scholar</a>
+      <a href="https://github.com/shikshitabhandari">GitHub</a>
+    </div>
+  </div>
+
+
+</header>
+
+<div class="band" id="research"><div class="col">
+  <h2>Research</h2>
+  <p class="measure lead">My work follows a hazard downhill, from the slope where it begins to the neighborhoods it reaches, and asks what we can predict along the way when observations are thin.</p>
+
+  <!-- Hillslopes -->
+  <article class="study" id="hillslopes">
+    <div class="text">
+      <p class="where">where slopes fail</p>
+      <h3>COHESION: where landslides start, and where the debris goes</h3>
+      <p class="status">Published in Natural Hazards and Earth System Sciences, 2026. Co-first author with Rafael Schmitt.</p>
+      <p>Most landslide maps show which slopes might fail, but not where the material ends up. COHESION is a process-based framework that links rainfall-driven slope failure to whether landslide material reaches the river network.</p>
+      <ul>
+        <li>It groups unstable cells into connected landslide source objects, estimates how likely each whole slope is to fail, and models how far the debris runs out.</li>
+        <li>In the Kali Gandaki basin in central Nepal, including runout pushes the hazard well beyond the failure zones, into valley bottoms where people, roads, and hydropower are concentrated.</li>
+        <li>The same approach can screen hydropower sites, trace river sediment back to hillslopes, and assess debris flows after wildfires.</li>
+      </ul>
+      <div class="paperlinks">
+        <a href="https://nhess.copernicus.org/articles/26/5979/2026/">Read the paper</a>
+        <a href="https://doi.org/10.5194/nhess-26-5979-2026">doi.org/10.5194/nhess-26-5979-2026</a>
+      </div>
+      <details><summary>Cite this paper (BibTeX)</summary>
+<pre>@article{schmitt2026cohesion,
+  author  = {Schmitt, Rafael Jan Pablo and Bhandari, Shikshita and Vogl, Adrian and Marc, Odin},
+  title   = {COHESION: a connectivity-based framework for evaluating landslide
+             susceptibility, runout hazards, and hillslope-channel coupling},
+  journal = {Natural Hazards and Earth System Sciences},
+  volume  = {26},
+  pages   = {5979--6002},
+  year    = {2026},
+  doi     = {10.5194/nhess-26-5979-2026}
+}</pre></details>
+    </div>
+    <div>
+      <figure><a href="img/cohesion_lso.jpg"><img src="img/cohesion_lso.jpg" alt="Diagram of connected landslide source objects and their runout paths to a river channel"></a>
+        <figcaption>Unstable cells grouped into landslide source objects, each with a runout path toward the channel.</figcaption></figure>
+      <figure><a href="img/kaligandaki_runout.jpg"><img src="img/kaligandaki_runout.jpg" alt="Maps of landslide failure and runout probability in the Kali Gandaki basin" loading="lazy" style="max-height:460px;width:100%;object-fit:contain"></a>
+        <figcaption>Kali Gandaki basin: where slopes fail, in red, and where the debris goes, in green.</figcaption></figure>
+    </div>
+  </article>
+
+  <!-- Rivers -->
+  <article class="study reverse" id="rivers">
+    <div class="text">
+      <p class="where">where rain becomes streamflow</p>
+      <h3>Satellite rainfall, streamflow, and climate change in the Nepal Himalaya</h3>
+      <p class="status">Ongoing, Stanford University.</p>
+      <p>Rain gauges are sparse in the mountains, so hazard and water models there lean on satellite and reanalysis rainfall. I compared IMERG, CHIRPS, and ERA5 with gauge records in the Narayani basin and found that the errors pile up during extremes and on steep terrain.</p>
+      <ul>
+        <li>Built a machine learning correction that combines gauge, satellite, reanalysis, and terrain data into a daily 5 km rainfall product, checked on stations held out from training.</li>
+        <li>Tested whether better rainfall gives better simulated streamflow. It does not always, which changes how rainfall products should be judged.</li>
+        <li>Calibrated a rainfall-runoff model and ran CMIP6 projections through it to see how high and low flows may shift.</li>
+      </ul>
+      <div class="paperlinks"><a href="docs/Nepal_Rainfall_Streamflow.pdf">Project documentation (PDF)</a></div>
+    </div>
+    <div>
+      <figure><a href="img/narayani_streamflow.jpg"><img src="img/narayani_streamflow.jpg" alt="Projected streamflow statistics for the Narayani basin under climate scenarios" loading="lazy"></a>
+        <figcaption>Projected streamflow for the Narayani basin under different climate scenarios.</figcaption></figure>
+    </div>
+  </article>
+
+  <!-- Cities -->
+  <article class="study" id="cities">
+    <div class="text">
+      <p class="where">where floods reach people</p>
+      <h3>Who gets flooded? Unequal flood exposure in Pune, India</h3>
+      <p class="status">Manuscript in preparation, Stanford University.</p>
+      <p>Pune is one of India's fastest-growing cities, and many residents live in informal settlements packed into a small share of residential land. I simulated the July 2024 flood with a coupled hydrologic and hydraulic model (HydroPol2D, 30 m terrain, satellite rainfall), then overlaid flood depths with buildings, population, roads, hospitals, and schools.</p>
+      <ul>
+        <li>At shallow depths, informal and formal neighborhoods look about equally exposed. As floods get deeper the gap grows, and informal settlements carry much more of the damaging flooding.</li>
+        <li>Routing every building to its nearest hospital over the flooded road network shows informal neighborhoods lose access to emergency care far more often.</li>
+        <li>The depth threshold you choose can hide inequality or reveal it.</li>
+      </ul>
+      <div class="paperlinks"><a href="docs/Pune_Flood_Exposure.pdf">Project documentation (PDF)</a></div>
+    </div>
+    <div>
+      <div class="pair">
+        <figure><a href="img/pune_flood_map.jpg"><img src="img/pune_flood_map.jpg" alt="Simulated flood depth map of Pune" loading="lazy"></a>
+          <figcaption>Simulated flood depth, July 2024. Informal settlements in red.</figcaption></figure>
+        <figure><a href="img/pune_exposure.jpg"><img src="img/pune_exposure.jpg" alt="Share of buildings exposed at each flood depth threshold, informal versus formal" loading="lazy"></a>
+          <figcaption>The exposure gap widens as floods get deeper.</figcaption></figure>
+      </div>
+      <figure><a href="img/pune_field.jpg"><img src="img/pune_field.jpg" alt="Field photos of informal settlements in Pune" loading="lazy"></a>
+        <figcaption>Informal settlements in Pune, from my field visit in December 2025.</figcaption></figure>
+    </div>
+  </article>
+</div></div>
+
+<section id="projects" class="col">
+  <h2>Other projects</h2>
+  <ul class="list">
+    <li><span class="yr">2025</span><div><h4>Probabilistic streamflow forecasting and water allocation</h4><p>Probabilistic streamflow forecasts coupled to game-theoretic and agent-based optimization, ranking how water could be shared among users with competing goals. First runner-up in the Water Scarcity Challenge on Codabench.</p><a class="more" href="docs/Streamflow_Forecasting_Water_Allocation.pdf">Project documentation (PDF)</a></div></li>
+    <li><span class="yr">Stanford</span><div><h4>Changing monsoon rainfall extremes in India</h4><p>With Alicia Nguyen. Using ERA5 from 1940 to 2024, we fit time-varying extreme value models to hourly, daily, and 5-day monsoon rainfall maxima and mapped how 50-year rainfall and the timing of monsoon rain have shifted by region.</p><a class="more" href="docs/India_Monsoon_Rainfall_Extremes.pdf">Project documentation (PDF)</a></div></li>
+    <li><span class="yr">2024</span><div><h4>Dashboard for a Colorado River water market</h4><p>An interactive R Shiny dashboard on AWS for exploring results from the water market study by Womble et al. (2025) in Nature Sustainability.</p><a class="more" href="docs/Colorado_Water_Market_Dashboard.pdf">Project documentation (PDF)</a><a class="more" href="https://law.stanford.edu/publications/a-strategic-environmental-water-rights-market-for-colorado-river-reallocation/">About the study</a></div></li>
+    <li><span class="yr">2022</span><div><h4>Operating the Three Gorges Reservoir under climate change</h4><p>A reservoir simulation built from the existing operating rule, run with future inflows from five climate model runs, testing new operating curves to show the trade-off between flood control and hydropower.</p><a class="more" href="docs/ThreeGorges_Reservoir_Report.pdf">Project documentation (PDF)</a></div></li>
+    <li><span class="yr">2020–21</span><div><h4>Nepal Landslide Dam Catalog</h4><p>An open geospatial database of 240 valley-blocking landslides across Nepal, compiled from satellite imagery, scientific literature, and government records.</p><a class="more" href="https://doi.org/10.5281/zenodo.23351848">Dataset and documentation on Zenodo</a></div></li>
+  </ul>
+</section>
+
+<section id="papers" class="col">
+  <h2>Papers</h2>
+  <ul class="list pubs">
+    <li><span class="yr">2026</span><p>Schmitt, R. J. P.*, <span class="me">Bhandari, S.</span>*, Vogl, A., and Marc, O. COHESION: a connectivity-based framework for evaluating landslide susceptibility, runout hazards, and hillslope–channel coupling. <i>Natural Hazards and Earth System Sciences</i>, 26, 5979–6002. <a href="https://doi.org/10.5194/nhess-26-5979-2026">doi.org/10.5194/nhess-26-5979-2026</a> <br><small>*Equal contribution</small></p></li>
+    <li><span class="yr">2026</span><p><span class="me">Bhandari, S.</span>, Pandit, R., and Gnyawali, K. Nepal Landslide Dam Catalog (NLDC): an inventory of valley-blocking landslides in Nepal compiled through 2020. <i>Zenodo</i>, dataset. <a href="https://doi.org/10.5281/zenodo.23351848">doi.org/10.5281/zenodo.23351848</a></p></li>
+    <li><span class="yr">2025</span><p>KC, R., Pokhrel, R., Acharya, P., Sharma, K., Subedi, M., <span class="me">Bhandari, S.</span>, and Lamichhane, K. Geotechnical assessment of the 2023 Jajarkot Nepal Earthquake using field observations and remote sensing. <i>Bulletin of Earthquake Engineering</i>.</p></li>
+    <li><span class="yr">2025</span><p>KC, R., Lamichhane, K., Sharma, K., Subedi, M., and <span class="me">Bhandari, S.</span> Seismic performance of buildings during the 3 November 2023 Jajarkot Nepal Earthquake. <i>Journal of Performance of Constructed Facilities</i>.</p></li>
+    <li><span class="yr">In review</span><p>Ramtel, P., Poudel, S., and <span class="me">Bhandari, S.</span> Probabilistic streamflow forecasting using machine learning and policy optimization for water allocation among competing stakeholders. Under review at <i>Environmental Data Science</i>.</p></li>
+    <li><span class="yr">In review</span><p>Catastrophic cascade of the 2026 Langtang rock-ice avalanche flood, Nepal. 34 authors, including <span class="me">Bhandari, S.</span> Under review at <i>Nature</i>.</p></li>
+  </ul>
+  <p style="font-size:13.5px;color:var(--ink-soft);margin-top:16px">Talks and posters at the AGU Fall Meeting in 2024, 2022, and 2020, and the NSF HydroML Symposium at Penn State in 2022.</p>
+</section>
+
+<section id="nepal" class="col">
+  <h2>Science for decisions in Nepal</h2>
+  <div class="nepal">
+    <div>
+      <p>Outside research, I work on getting technical knowledge into public decisions in Nepal, where many of the hazards I study happen.</p>
+      <p>I co-founded XpertNepal, the Nepal Experts Network, a community that connects scientists, engineers, and policymakers in Nepal and the diaspora. I lead its product, a platform that makes Nepali policy and legal documents searchable.</p>
+      <p><a href="https://xpertnepal.com">xpertnepal.com</a> &nbsp; <a href="https://www.linkedin.com/company/112385075">XpertNepal on LinkedIn</a></p>
+    </div>
+    <ul class="roles">
+      <li><b>Co-founder and product lead, XpertNepal</b><span>2025 to present</span></li>
+      <li><b>Technical advisor, Office of a Member of Parliament, Nepal</b><span>Water and disaster resilience, and comments on proposed legislation. 2026 to present</span></li>
+      <li><b>Board member, Jawafdehi</b><span>A civic-technology archive of legal and investigative records. 2026 to present</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="col">
+  <h2>Background</h2>
+  <div class="bg">
+    <div>
+      <h4>Work</h4>
+      <p><b>Stanford University</b>, graduate researcher in hydrology and water resources, 2023 to 2026, and teaching assistant for five quarters</p>
+      <p><b>Stanford Woods Institute for the Environment</b>, graduate researcher on landslide hazard, 2022 to 2023</p>
+      <p><b>San Francisco Public Utilities Commission</b>, student design trainee on water and wastewater projects, 2022</p>
+      <p><b>Gudh Network, Nepal</b>, civil engineer, 2021</p>
+      <p><b>Himalayan Risk Research Institute, Nepal</b>, research assistant, 2020 to 2021</p>
+    </div>
+    <div>
+      <h4>Education</h4>
+      <p><b>MS, Earth System Science</b><br>Stanford University, 2026</p>
+      <p><b>MS, Environmental Engineering</b><br>Stanford University, 2023</p>
+      <p><b>BE, Civil Engineering</b><br>Pulchowk Campus, Tribhuvan University, 2020</p>
+    </div>
+    <div>
+      <h4>Tools</h4>
+      <p>Python with Xarray, GeoPandas, Rasterio, PyTorch, and scikit-learn. HEC-HMS, HydroPol2D, CREST-iMAP, CLIMADA. Google Earth Engine, ArcGIS Pro, QGIS. R and R Shiny, MATLAB, SQL, Git, HPC.</p>
+      <h4 style="margin-top:20px">Awards</h4>
+      <p>National Award of Excellence, Ministry of Science and Technology, Nepal, 2015. Best female civil engineering graduate, Kunda-Lakshmi-Jhuma Devi Award, 2020. NSF HydroML travel grant, 2022.</p>
+    </div>
+  </div>
+</section>
+
+<footer class="col">
+  <p class="big">Contact</p>
+  <div class="links">
+    <a href="mailto:bhandarishikshita@gmail.com">bhandarishikshita@gmail.com</a>
+    <a href="https://www.linkedin.com/in/shikshitab">LinkedIn</a>
+    <a href="Shikshita_Bhandari_CV.pdf">CV</a>
+  </div>
+  <small>San Francisco Bay Area, 2026</small>
+</footer>
+
+</body>
+</html>
